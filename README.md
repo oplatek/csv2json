@@ -20,10 +20,12 @@ From a command line
 csv-to-json [-h] [--compact] [--csv_delimiter CSV_DELIMITER] 
             [--csv_quotechar CSV_QUOTECHAR] [--sort_keys]
             [--custom_headers CUSTOM_HEADERS [CUSTOM_HEADERS ...]] 
-            [--remove_empty]
+            [--remove_empty] [--unicode]
             csv_input json_output
 
 ```
+
+Use `--unicode` to write non-ASCII characters directly, or pass `ensure_ascii=False` to `convert` in Python.
 
 A command line example
 
