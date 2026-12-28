@@ -13,8 +13,9 @@ def load_csv(fp_in, delimiter=',', quotechar='"', remove_empty=False,
     return rows
 
 
-def save_json(data, fp_out, pretty_spaces=4, sort_keys=False, **kwargs):
-    json.dump(data, fp_out, indent=pretty_spaces, sort_keys=sort_keys)
+def save_json(data, fp_out, pretty_spaces=4, sort_keys=False, ensure_ascii=True, **kwargs):
+    json.dump(data, fp_out, indent=pretty_spaces, sort_keys=sort_keys,
+              ensure_ascii=ensure_ascii)
 
 
 def convert(csv, json, **kwargs):

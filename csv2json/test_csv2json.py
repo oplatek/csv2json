@@ -10,6 +10,14 @@ class TestConvert(unittest.TestCase):
         self.csv_input = '"column1","column2"\n"not_empty",""'
         self.delimiter = ','
 
+    def test_unicode_output(self):
+        city = 'Châteauneuf-les-Martigues'
+        for escape in (True, False):
+            output = io.StringIO()
+            convert(io.StringIO('city\n' + city), output, ensure_ascii=escape)
+            self.assertEqual(city in output.getvalue(), not escape)
+            self.assertEqual(json.loads(output.getvalue()), [{'city': city}])
+
     def test_simple(self):
         expected_output = [{'column1': 'not_empty', 'column2': ''}]
         csv_fp = io.StringIO(self.csv_input)

@@ -17,6 +17,8 @@ if __name__ == "__main__":
             help='If a csv file does not have headers, you should provide one')
     p.add_argument('--remove_empty', default=False, action='store_true',
             help='Do not store empty column values to json')
+    p.add_argument('--unicode', dest='ensure_ascii', action='store_false',
+            help='Write non-ASCII characters without Unicode escapes')
     c = p.parse_args()
     if c.compact:
         c.pretty_spaces = 0
@@ -26,4 +28,4 @@ if __name__ == "__main__":
     convert(c.csv_input, c.json_output, pretty_spaces=c.pretty_spaces,
             sort_keys=c.sort_keys, delimiter=c.csv_delimiter,
             custom_headers=c.custom_headers, quotechar=c.csv_quotechar,
-            remove_empty=c.remove_empty)
+            remove_empty=c.remove_empty, ensure_ascii=c.ensure_ascii)
